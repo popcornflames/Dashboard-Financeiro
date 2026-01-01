@@ -2,225 +2,252 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rush Lava-Rápido - Sistema de Gestão Financeira</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rush Lava-Rápido - Sistema de Gestão</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
+        /* Reset Mobile-First */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        
+
+        html {
+            font-size: 14px;
+        }
+
         body {
-            background-color: #f8fafc;
-            color: #334155;
-            line-height: 1.6;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.5;
+            color: #333;
+            background-color: #f5f7fa;
+            padding: 10px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-        
+
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
         }
-        
+
+        /* Header Mobile-Optimized */
         header {
             background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
             color: white;
-            padding: 25px 20px;
-            border-radius: 15px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.2);
+            padding: 20px 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+            position: relative;
+            overflow: hidden;
         }
-        
+
         .header-top {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
+            flex-direction: column;
+            gap: 10px;
         }
-        
+
         h1 {
-            font-size: 2.2rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .logo {
-            background-color: white;
-            color: #3b82f6;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            font-weight: bold;
-        }
-        
-        .date-display {
-            font-size: 1.1rem;
-            background-color: rgba(255, 255, 255, 0.2);
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-weight: 600;
-        }
-        
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 30px;
-        }
-        
-        .card {
-            background-color: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            border-left: 5px solid #3b82f6;
-        }
-        
-        .card-income {
-            border-left-color: #10b981;
-        }
-        
-        .card-expense {
-            border-left-color: #ef4444;
-        }
-        
-        .card-profit {
-            border-left-color: #f59e0b;
-        }
-        
-        .card-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        
-        .card-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
             font-size: 1.5rem;
-        }
-        
-        .card-income .card-icon {
-            background-color: rgba(16, 185, 129, 0.15);
-            color: #10b981;
-        }
-        
-        .card-expense .card-icon {
-            background-color: rgba(239, 68, 68, 0.15);
-            color: #ef4444;
-        }
-        
-        .card-profit .card-icon {
-            background-color: rgba(245, 158, 11, 0.15);
-            color: #f59e0b;
-        }
-        
-        .card-title {
-            font-size: 1.3rem;
             font-weight: 700;
-            color: #1e293b;
-        }
-        
-        .card-amount {
-            font-size: 2.2rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-        
-        .card-income .card-amount {
-            color: #10b981;
-        }
-        
-        .card-expense .card-amount {
-            color: #ef4444;
-        }
-        
-        .card-profit .card-amount {
-            color: #f59e0b;
-        }
-        
-        .card-subtitle {
-            color: #64748b;
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-        }
-        
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-        
-        @media (max-width: 1100px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .chart-container {
-            background-color: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        }
-        
-        .chart-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: #1e293b;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        
-        .form-container {
+
+        .logo {
             background-color: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            color: #3b82f6;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            flex-shrink: 0;
         }
-        
+
+        .date-display {
+            font-size: 0.9rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        /* Dashboard Grid Mobile */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid #3b82f6;
+            transition: transform 0.2s ease;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card-income {
+            border-left-color: #10b981;
+        }
+
+        .card-expense {
+            border-left-color: #ef4444;
+        }
+
+        .card-profit {
+            border-left-color: #f59e0b;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .card-income .card-icon {
+            background-color: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+        }
+
+        .card-expense .card-icon {
+            background-color: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+        }
+
+        .card-profit .card-icon {
+            background-color: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .card-subtitle {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .card-amount {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .card-income .card-amount {
+            color: #10b981;
+        }
+
+        .card-expense .card-amount {
+            color: #ef4444;
+        }
+
+        .card-profit .card-amount {
+            color: #f59e0b;
+        }
+
+        /* Main Content Mobile Layout */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .chart-container,
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tabs Mobile-Friendly */
         .tabs {
             display: flex;
-            border-bottom: 2px solid #f1f5f9;
-            margin-bottom: 25px;
+            border-bottom: 2px solid #f0f4f8;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 2px;
         }
-        
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
         .tab {
-            padding: 12px 25px;
+            padding: 12px 16px;
             background: none;
             border: none;
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: #64748b;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
             position: relative;
         }
-        
+
         .tab.active {
             color: #3b82f6;
         }
-        
+
         .tab.active::after {
             content: '';
             position: absolute;
@@ -231,190 +258,244 @@
             background-color: #3b82f6;
             border-radius: 3px 3px 0 0;
         }
-        
+
         .tab-content {
             display: none;
         }
-        
+
         .tab-content.active {
             display: block;
         }
-        
+
+        /* Forms Mobile-Optimized */
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
-        
+
         label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             font-weight: 600;
             color: #475569;
+            font-size: 0.9rem;
         }
-        
+
         input, select {
             width: 100%;
-            padding: 12px 15px;
+            padding: 14px;
             border: 2px solid #e2e8f0;
             border-radius: 10px;
             font-size: 1rem;
-            transition: border-color 0.3s;
+            transition: border-color 0.2s;
+            background: white;
+            -webkit-appearance: none;
+            appearance: none;
         }
-        
+
         input:focus, select:focus {
             outline: none;
             border-color: #3b82f6;
         }
-        
+
         .form-row {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: 1fr;
+            gap: 12px;
         }
-        
+
+        /* Buttons Touch-Friendly */
         .btn {
-            padding: 14px 25px;
+            padding: 16px 20px;
             border: none;
             border-radius: 10px;
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            touch-action: manipulation;
         }
-        
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
         .btn-primary {
             background-color: #3b82f6;
             color: white;
         }
-        
+
         .btn-primary:hover {
             background-color: #2563eb;
         }
-        
+
         .btn-success {
             background-color: #10b981;
             color: white;
         }
-        
+
         .btn-success:hover {
             background-color: #059669;
         }
-        
+
         .btn-danger {
             background-color: #ef4444;
             color: white;
         }
-        
+
         .btn-danger:hover {
             background-color: #dc2626;
         }
-        
+
+        /* Transactions Mobile Table */
         .transactions-container {
-            background-color: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            margin-top: 30px;
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-top: 20px;
         }
-        
+
         .transactions-header {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
         }
-        
+
         .section-title {
-            font-size: 1.5rem;
-            font-weight: 700;
+            font-size: 1.2rem;
+            font-weight: 600;
             color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filter-buttons .btn {
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            width: auto;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* Table Mobile Responsive */
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 8px;
+            border: 1px solid #f0f4f8;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 600px;
         }
-        
+
         th {
             text-align: left;
-            padding: 15px;
+            padding: 14px 12px;
             background-color: #f8fafc;
             color: #64748b;
             font-weight: 600;
-            border-bottom: 2px solid #f1f5f9;
+            font-size: 0.85rem;
+            border-bottom: 2px solid #f0f4f8;
+            white-space: nowrap;
         }
-        
+
         td {
-            padding: 15px;
-            border-bottom: 1px solid #f1f5f9;
+            padding: 14px 12px;
+            border-bottom: 1px solid #f0f4f8;
+            font-size: 0.9rem;
         }
-        
+
         .income-row {
             border-left: 4px solid #10b981;
         }
-        
+
         .expense-row {
             border-left: 4px solid #ef4444;
         }
-        
+
         .payment-method {
             display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
             font-weight: 600;
+            white-space: nowrap;
         }
-        
+
         .pix {
-            background-color: rgba(16, 185, 129, 0.15);
+            background-color: rgba(16, 185, 129, 0.12);
             color: #10b981;
         }
-        
+
         .credit {
-            background-color: rgba(139, 92, 246, 0.15);
+            background-color: rgba(139, 92, 246, 0.12);
             color: #8b5cf6;
         }
-        
+
         .cash {
-            background-color: rgba(245, 158, 11, 0.15);
+            background-color: rgba(245, 158, 11, 0.12);
             color: #f59e0b;
         }
-        
+
         .status {
             display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
             font-weight: 600;
+            margin-left: 5px;
+            white-space: nowrap;
         }
-        
+
         .pending {
-            background-color: rgba(245, 158, 11, 0.15);
+            background-color: rgba(245, 158, 11, 0.12);
             color: #f59e0b;
         }
-        
+
         .completed {
-            background-color: rgba(16, 185, 129, 0.15);
+            background-color: rgba(16, 185, 129, 0.12);
             color: #10b981;
         }
-        
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
         .actions button {
-            padding: 5px 10px;
-            margin-right: 5px;
+            padding: 8px;
             border: none;
-            border-radius: 5px;
+            border-radius: 6px;
             background-color: #f1f5f9;
             cursor: pointer;
+            min-width: 36px;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #e2e8f0;
-            color: #64748b;
-            font-size: 0.9rem;
-        }
-        
+
+        /* Modal Mobile */
         .modal {
             display: none;
             position: fixed;
@@ -426,51 +507,238 @@
             z-index: 1000;
             align-items: center;
             justify-content: center;
+            padding: 15px;
+            animation: fadeIn 0.2s ease;
         }
-        
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
         .modal-content {
             background-color: white;
-            border-radius: 15px;
-            padding: 30px;
-            width: 90%;
+            border-radius: 16px;
+            padding: 25px;
+            width: 100%;
             max-width: 500px;
             max-height: 90vh;
             overflow-y: auto;
+            animation: slideUp 0.3s ease;
         }
-        
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f4f8;
         }
-        
+
         .close-modal {
             background: none;
             border: none;
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             cursor: pointer;
             color: #64748b;
+            padding: 0;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        
-        @media (max-width: 768px) {
-            .header-top {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        /* Day Result Mobile */
+        #day-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #f0f9ff;
+            display: none;
+        }
+
+        /* Responsive Improvements */
+        @media (min-width: 640px) {
+            html {
+                font-size: 15px;
             }
             
-            .form-row {
-                grid-template-columns: 1fr;
+            body {
+                padding: 15px;
+            }
+            
+            .header-top {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .date-display {
+                align-self: center;
             }
             
             .dashboard-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start;
+            }
+            
+            .filter-buttons .btn {
+                flex: none;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .main-content {
+                flex-direction: row;
+            }
+            
+            .main-content > * {
+                flex: 1;
+            }
+            
+            .transactions-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .filter-buttons {
+                width: auto;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            html {
+                font-size: 16px;
+            }
+            
+            body {
+                padding: 20px;
+            }
+            
+            header {
+                padding: 25px;
+            }
+            
+            .card {
+                padding: 22px;
+            }
+            
+            .chart-container,
+            .form-container,
+            .transactions-container {
+                padding: 22px;
+            }
+        }
+
+        /* Mobile-specific touch improvements */
+        @media (max-width: 639px) {
+            .btn {
+                padding: 18px;
+            }
+            
+            input, select {
+                padding: 16px;
+                font-size: 16px; /* Prevents iOS zoom on focus */
+            }
+            
+            table {
+                font-size: 0.85rem;
             }
             
             th, td {
-                padding: 10px 5px;
-                font-size: 0.9rem;
+                padding: 12px 8px;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #0f172a;
+                color: #e2e8f0;
+            }
+            
+            .card,
+            .chart-container,
+            .form-container,
+            .transactions-container,
+            .modal-content {
+                background-color: #1e293b;
+                color: #e2e8f0;
+            }
+            
+            .card-title,
+            .chart-title,
+            .section-title {
+                color: #f1f5f9;
+            }
+            
+            .card-subtitle {
+                color: #94a3b8;
+            }
+            
+            input, select {
+                background-color: #334155;
+                border-color: #475569;
+                color: #e2e8f0;
+            }
+            
+            input:focus, select:focus {
+                border-color: #3b82f6;
+            }
+            
+            th {
+                background-color: #0f172a;
+                color: #94a3b8;
+                border-color: #334155;
+            }
+            
+            td {
+                border-color: #334155;
+            }
+            
+            .actions button {
+                background-color: #334155;
+                color: #e2e8f0;
+            }
+            
+            #day-result {
+                background-color: #1e3a8a;
             }
         }
     </style>
@@ -481,11 +749,11 @@
             <div class="header-top">
                 <h1>
                     <div class="logo">R</div>
-                    Rush Lava-Rápido - Sistema de Gestão
+                    Rush Lava-Rápido
                 </h1>
                 <div class="date-display" id="current-date"></div>
             </div>
-            <p>Sistema completo de controle financeiro para gestão de entradas, saídas e análise de lucro</p>
+            <p>Controle financeiro completo para seu lava-rápido</p>
         </header>
         
         <div class="dashboard-grid">
@@ -495,11 +763,11 @@
                         <i class="fas fa-money-bill-wave"></i>
                     </div>
                     <div>
-                        <div class="card-title">Total de Entradas</div>
-                        <div class="card-subtitle">Acumulado de todos os dias</div>
+                        <div class="card-title">Total Entradas</div>
+                        <div class="card-subtitle">Valor total recebido</div>
                     </div>
                 </div>
-                <div class="card-amount" id="total-income">R$ 0,00</div>
+                <div class="card-amount" id="total-income">R$ 665,00</div>
             </div>
             
             <div class="card card-expense">
@@ -508,11 +776,11 @@
                         <i class="fas fa-hand-holding-usd"></i>
                     </div>
                     <div>
-                        <div class="card-title">Total de Saídas</div>
-                        <div class="card-subtitle">Gastos e despesas totais</div>
+                        <div class="card-title">Total Saídas</div>
+                        <div class="card-subtitle">Despesas e gastos</div>
                     </div>
                 </div>
-                <div class="card-amount" id="total-expense">R$ 0,00</div>
+                <div class="card-amount" id="total-expense">R$ 320,60</div>
             </div>
             
             <div class="card card-profit">
@@ -525,14 +793,14 @@
                         <div class="card-subtitle">Saldo final acumulado</div>
                     </div>
                 </div>
-                <div class="card-amount" id="total-profit">R$ 0,00</div>
+                <div class="card-amount" id="total-profit">R$ 339,40</div>
             </div>
         </div>
         
         <div class="main-content">
             <div class="chart-container">
                 <h2 class="chart-title">
-                    <i class="fas fa-chart-bar"></i> Análise de Lucro por Dia
+                    <i class="fas fa-chart-bar"></i> Lucro por Dia
                 </h2>
                 <canvas id="profitChart"></canvas>
             </div>
@@ -541,14 +809,14 @@
                 <div class="tabs">
                     <button class="tab active" data-tab="income-tab">Nova Entrada</button>
                     <button class="tab" data-tab="expense-tab">Nova Saída</button>
-                    <button class="tab" data-tab="day-tab">Fechamento do Dia</button>
+                    <button class="tab" data-tab="day-tab">Fechar Dia</button>
                 </div>
                 
                 <div id="income-tab" class="tab-content active">
                     <form id="income-form">
                         <div class="form-group">
-                            <label for="income-description">Descrição da Entrada</label>
-                            <input type="text" id="income-description" placeholder="Ex: Lavagem de carro, Serviço especial..." required>
+                            <label for="income-description">Descrição</label>
+                            <input type="text" id="income-description" placeholder="Ex: Lavagem de carro" required>
                         </div>
                         
                         <div class="form-row">
@@ -582,7 +850,7 @@
                             </select>
                         </div>
                         
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <button type="submit" class="btn btn-primary">
                             <i class="fas fa-plus-circle"></i> Adicionar Entrada
                         </button>
                     </form>
@@ -591,8 +859,8 @@
                 <div id="expense-tab" class="tab-content">
                     <form id="expense-form">
                         <div class="form-group">
-                            <label for="expense-description">Descrição da Saída</label>
-                            <input type="text" id="expense-description" placeholder="Ex: Mercado, Material de limpeza..." required>
+                            <label for="expense-description">Descrição</label>
+                            <input type="text" id="expense-description" placeholder="Ex: Material de limpeza" required>
                         </div>
                         
                         <div class="form-row">
@@ -618,7 +886,7 @@
                             </select>
                         </div>
                         
-                        <button type="submit" class="btn btn-danger" style="width: 100%;">
+                        <button type="submit" class="btn btn-danger">
                             <i class="fas fa-minus-circle"></i> Adicionar Saída
                         </button>
                     </form>
@@ -637,17 +905,17 @@
                     
                     <div class="form-group">
                         <label for="close-notes">Observações</label>
-                        <input type="text" id="close-notes" placeholder="Observações sobre o fechamento...">
+                        <input type="text" id="close-notes" placeholder="Observações...">
                     </div>
                     
-                    <button type="button" class="btn btn-success" id="close-day-btn" style="width: 100%;">
-                        <i class="fas fa-calculator"></i> Calcular Fechamento do Dia
+                    <button type="button" class="btn btn-success" id="close-day-btn">
+                        <i class="fas fa-calculator"></i> Calcular Fechamento
                     </button>
                     
-                    <div id="day-result" style="margin-top: 20px; padding: 15px; border-radius: 10px; background-color: #f0f9ff; display: none;">
-                        <h3 style="margin-bottom: 10px;">Resultado do Fechamento</h3>
+                    <div id="day-result">
+                        <h3 style="margin-bottom: 10px; font-size: 1.1rem;">Resultado do Fechamento</h3>
                         <div id="day-calculation"></div>
-                        <div id="day-total" style="font-size: 1.5rem; font-weight: bold; margin-top: 10px;"></div>
+                        <div id="day-total" style="font-size: 1.3rem; font-weight: bold; margin-top: 10px;"></div>
                     </div>
                 </div>
             </div>
@@ -656,14 +924,14 @@
         <div class="transactions-container">
             <div class="transactions-header">
                 <h2 class="section-title">
-                    <i class="fas fa-history"></i> Histórico de Transações
+                    <i class="fas fa-history"></i> Histórico
                 </h2>
-                <div>
+                <div class="filter-buttons">
                     <button class="btn btn-primary" id="filter-income">
-                        <i class="fas fa-filter"></i> Somente Entradas
+                        <i class="fas fa-filter"></i> Entradas
                     </button>
                     <button class="btn btn-danger" id="filter-expense">
-                        <i class="fas fa-filter"></i> Somente Saídas
+                        <i class="fas fa-filter"></i> Saídas
                     </button>
                     <button class="btn" id="filter-all" style="background-color: #f1f5f9;">
                         <i class="fas fa-list"></i> Todas
@@ -671,26 +939,27 @@
                 </div>
             </div>
             
-            <table id="transactions-table">
-                <thead>
-                    <tr>
-                        <th>Data</th>
-                        <th>Descrição</th>
-                        <th>Tipo</th>
-                        <th>Forma/Categoria</th>
-                        <th>Valor</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody id="transactions-body">
-                    <!-- As transações serão inseridas aqui via JavaScript -->
-                </tbody>
-            </table>
+            <div class="table-wrapper">
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-body">
+                        <!-- As transações serão inseridas aqui via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
         </div>
         
         <div class="footer">
-            <p>Sistema de Gestão Financeira - Rush Lava-Rápido &copy; 2025</p>
-            <p>Desenvolvido para controle completo de entradas, saídas e análise de lucro</p>
+            <p>Sistema de Gestão Financeira - Rush Lava-Rápido</p>
+            <p>© 2025 - Controle completo de entradas, saídas e análise de lucro</p>
         </div>
     </div>
     
@@ -698,7 +967,7 @@
     <div class="modal" id="edit-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Editar Transação</h3>
+                <h3 style="font-size: 1.2rem;">Editar Transação</h3>
                 <button class="close-modal" id="close-edit-modal">&times;</button>
             </div>
             <form id="edit-form">
@@ -737,7 +1006,7 @@
                     </select>
                 </div>
                 
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <button type="submit" class="btn btn-primary">
                     <i class="fas fa-save"></i> Salvar Alterações
                 </button>
             </form>
@@ -745,47 +1014,46 @@
     </div>
 
     <script>
-        // Dados iniciais do sistema (com base nos dados fornecidos)
+        // Dados corretos do Rush Lava-Rápido
         const initialData = {
             transactions: [
-                // Dados do dia 28/12
-                { id: 1, type: 'income', description: 'FOX', amount: 35.00, date: '2025-12-28', detail: 'pix', status: 'completed' },
-                { id: 2, type: 'income', description: 'ONIX', amount: 35.00, date: '2025-12-28', detail: 'pix', status: 'completed' },
-                { id: 3, type: 'income', description: 'CITROËN', amount: 40.00, date: '2025-12-28', detail: 'pix', status: 'completed' },
-                { id: 4, type: 'income', description: 'PALIO', amount: 35.00, date: '2025-12-28', detail: 'pix', status: 'completed' },
-                { id: 5, type: 'expense', description: 'Mercado', amount: 47.00, date: '2025-12-28', detail: 'supplies' },
-                { id: 6, type: 'expense', description: 'Braçadeira', amount: 7.00, date: '2025-12-28', detail: 'equipment' },
-                { id: 7, type: 'expense', description: 'Depósito', amount: 64.60, date: '2025-12-28', detail: 'payment' },
+                // FECHAMENTO 28/12
+                { id: 1, type: 'income', description: 'PIX', amount: 70.00, date: '2025-12-28', detail: 'pix', status: 'completed' },
+                { id: 2, type: 'income', description: 'Crédito', amount: 35.00, date: '2025-12-28', detail: 'credit', status: 'completed' },
+                { id: 3, type: 'income', description: 'Dinheiro', amount: 40.00, date: '2025-12-28', detail: 'cash', status: 'completed' },
+                { id: 4, type: 'expense', description: 'Mercado', amount: 47.00, date: '2025-12-28', detail: 'supplies' },
+                { id: 5, type: 'expense', description: 'Braçadeira', amount: 7.00, date: '2025-12-28', detail: 'equipment' },
+                { id: 6, type: 'expense', description: 'Depósito', amount: 64.60, date: '2025-12-28', detail: 'payment' },
                 
-                // Dados do dia 29/12
-                { id: 8, type: 'income', description: 'PIX', amount: 45.00, date: '2025-12-29', detail: 'pix', status: 'completed' },
-                { id: 9, type: 'income', description: 'Crédito', amount: 35.00, date: '2025-12-29', detail: 'credit', status: 'completed' },
-                { id: 10, type: 'expense', description: 'Pretinho e cheirinho', amount: 17.00, date: '2025-12-29', detail: 'supplies' },
+                // FECHAMENTO 29/12
+                { id: 7, type: 'income', description: 'PIX', amount: 45.00, date: '2025-12-29', detail: 'pix', status: 'completed' },
+                { id: 8, type: 'income', description: 'Crédito', amount: 35.00, date: '2025-12-29', detail: 'credit', status: 'completed' },
+                { id: 9, type: 'expense', description: 'Pretinho e cheirinho', amount: 17.00, date: '2025-12-29', detail: 'supplies' },
                 
-                // Dados do dia 30/12
-                { id: 11, type: 'income', description: 'Wagner (PIX)', amount: 35.00, date: '2025-12-30', detail: 'pix', status: 'completed' },
-                { id: 12, type: 'income', description: 'Pamela (PIX)', amount: 35.00, date: '2025-12-30', detail: 'pix', status: 'completed' },
-                { id: 13, type: 'income', description: 'Diego (Hilux) PIX', amount: 70.00, date: '2025-12-30', detail: 'pix', status: 'completed' },
-                { id: 14, type: 'expense', description: 'Faixa (PIX)', amount: 60.00, date: '2025-12-30', detail: 'equipment' },
+                // FECHAMENTO 30/12
+                { id: 10, type: 'income', description: 'Wagner (PIX)', amount: 35.00, date: '2025-12-30', detail: 'pix', status: 'completed' },
+                { id: 11, type: 'income', description: 'Pamela (PIX)', amount: 35.00, date: '2025-12-30', detail: 'pix', status: 'completed' },
+                { id: 12, type: 'income', description: 'Diego (Hilux) PIX', amount: 70.00, date: '2025-12-30', detail: 'pix', status: 'completed' },
+                { id: 13, type: 'expense', description: 'Faixa (PIX)', amount: 60.00, date: '2025-12-30', detail: 'equipment' },
                 
-                // Dados do dia 31/12
-                { id: 15, type: 'income', description: 'Emerson', amount: 35.00, date: '2025-12-31', detail: 'pix', status: 'completed' },
-                { id: 16, type: 'income', description: 'Gui', amount: 35.00, date: '2025-12-31', detail: 'pix', status: 'pending' },
-                { id: 17, type: 'income', description: 'Neinha', amount: 35.00, date: '2025-12-31', detail: 'pix', status: 'completed' },
-                { id: 18, type: 'income', description: 'Moto', amount: 25.00, date: '2025-12-31', detail: 'pix', status: 'completed' },
-                { id: 19, type: 'income', description: 'Lurdes', amount: 35.00, date: '2025-12-31', detail: 'cash', status: 'completed' },
-                { id: 20, type: 'income', description: 'Ingrid', amount: 35.00, date: '2025-12-31', detail: 'cash', status: 'completed' },
-                { id: 21, type: 'income', description: 'Lucélia', amount: 35.00, date: '2025-12-31', detail: 'cash', status: 'pending' },
-                { id: 22, type: 'income', description: 'Lucas (sem secar)', amount: 30.00, date: '2025-12-31', detail: 'credit', status: 'completed' },
-                { id: 23, type: 'expense', description: 'Pagamento Isaac', amount: 40.00, date: '2025-12-31', detail: 'payment' },
-                { id: 24, type: 'expense', description: 'Refri e Célia', amount: 15.00, date: '2025-12-31', detail: 'supplies' },
-                { id: 25, type: 'expense', description: 'Pagamento Dona Creusa', amount: 70.00, date: '2025-12-31', detail: 'payment' }
+                // FECHAMENTO 31/12
+                { id: 14, type: 'income', description: 'Emerson (PIX)', amount: 35.00, date: '2025-12-31', detail: 'pix', status: 'completed' },
+                { id: 15, type: 'income', description: 'Gui (PIX)', amount: 35.00, date: '2025-12-31', detail: 'pix', status: 'pending' },
+                { id: 16, type: 'income', description: 'Neinha (PIX)', amount: 35.00, date: '2025-12-31', detail: 'pix', status: 'completed' },
+                { id: 17, type: 'income', description: 'Moto (PIX)', amount: 25.00, date: '2025-12-31', detail: 'pix', status: 'completed' },
+                { id: 18, type: 'income', description: 'Lurdes (Dinheiro)', amount: 35.00, date: '2025-12-31', detail: 'cash', status: 'completed' },
+                { id: 19, type: 'income', description: 'Ingrid (Dinheiro)', amount: 35.00, date: '2025-12-31', detail: 'cash', status: 'completed' },
+                { id: 20, type: 'income', description: 'Lucélia (Dinheiro)', amount: 35.00, date: '2025-12-31', detail: 'cash', status: 'pending' },
+                { id: 21, type: 'income', description: 'Lucas (Crédito)', amount: 30.00, date: '2025-12-31', detail: 'credit', status: 'completed' },
+                { id: 22, type: 'expense', description: 'Pagamento Isaac', amount: 40.00, date: '2025-12-31', detail: 'payment' },
+                { id: 23, type: 'expense', description: 'Refri e Célia', amount: 15.00, date: '2025-12-31', detail: 'supplies' },
+                { id: 24, type: 'expense', description: 'Pagamento Dona Creusa', amount: 70.00, date: '2025-12-31', detail: 'payment' }
             ],
             dayClosures: [
                 { date: '2025-12-28', income: 145.00, expense: 118.60, change: 5.00, profit: 21.40 },
                 { date: '2025-12-29', income: 80.00, expense: 17.00, change: 0, profit: 63.00 },
                 { date: '2025-12-30', income: 140.00, expense: 60.00, change: 0, profit: 80.00 },
-                { date: '2025-12-31', income: 300.00, expense: 125.00, change: 0, profit: 175.00 }
+                { date: '2025-12-31', income: 265.00, expense: 125.00, change: 0, profit: 175.00 }
             ]
         };
 
@@ -793,13 +1061,12 @@
         let state = {
             transactions: [],
             dayClosures: [],
-            nextId: 26,
+            nextId: 25,
             currentFilter: 'all'
         };
 
         // Inicialização
         document.addEventListener('DOMContentLoaded', function() {
-            // Carregar dados iniciais
             loadInitialData();
             
             // Configurar data atual
@@ -808,26 +1075,15 @@
             
             // Definir data padrão nos formulários
             const today = now.toISOString().split('T')[0];
-            document.getElementById('income-date').value = today;
-            document.getElementById('expense-date').value = today;
-            document.getElementById('close-date').value = today;
-            document.getElementById('edit-date').value = today;
+            setDefaultDateValues(today);
             
-            // Configurar eventos
             setupEventListeners();
-            
-            // Atualizar dashboard
             updateDashboard();
-            
-            // Renderizar transações
             renderTransactions();
-            
-            // Inicializar gráfico
             initChart();
         });
 
         function loadInitialData() {
-            // Carregar dados do localStorage ou usar dados iniciais
             const savedTransactions = localStorage.getItem('rush-transactions');
             const savedDayClosures = localStorage.getItem('rush-day-closures');
             
@@ -845,6 +1101,13 @@
             }
         }
 
+        function setDefaultDateValues(today) {
+            document.getElementById('income-date').value = today;
+            document.getElementById('expense-date').value = today;
+            document.getElementById('close-date').value = today;
+            document.getElementById('edit-date').value = today;
+        }
+
         function saveData() {
             localStorage.setItem('rush-transactions', JSON.stringify(state.transactions));
             localStorage.setItem('rush-day-closures', JSON.stringify(state.dayClosures));
@@ -856,11 +1119,9 @@
                 tab.addEventListener('click', function() {
                     const tabId = this.getAttribute('data-tab');
                     
-                    // Remover classe active de todas as tabs
                     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
                     document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
                     
-                    // Adicionar classe active à tab clicada
                     this.classList.add('active');
                     document.getElementById(tabId).classList.add('active');
                 });
@@ -870,16 +1131,13 @@
             document.getElementById('income-form').addEventListener('submit', function(e) {
                 e.preventDefault();
                 
-                const description = document.getElementById('income-description').value;
+                const description = document.getElementById('income-description').value.trim();
                 const amount = parseFloat(document.getElementById('income-amount').value);
                 const date = document.getElementById('income-date').value;
                 const payment = document.getElementById('income-payment').value;
                 const status = document.getElementById('income-status').value;
                 
-                if (!description || !amount || !date || !payment) {
-                    alert('Por favor, preencha todos os campos obrigatórios.');
-                    return;
-                }
+                if (!validateForm(description, amount, date, payment)) return;
                 
                 const transaction = {
                     id: state.nextId++,
@@ -897,26 +1155,22 @@
                 renderTransactions();
                 updateChart();
                 
-                // Limpar formulário
                 this.reset();
                 document.getElementById('income-date').value = new Date().toISOString().split('T')[0];
                 
-                alert('Entrada adicionada com sucesso!');
+                showNotification('Entrada adicionada com sucesso!', 'success');
             });
 
             // Formulário de saída
             document.getElementById('expense-form').addEventListener('submit', function(e) {
                 e.preventDefault();
                 
-                const description = document.getElementById('expense-description').value;
+                const description = document.getElementById('expense-description').value.trim();
                 const amount = parseFloat(document.getElementById('expense-amount').value);
                 const date = document.getElementById('expense-date').value;
                 const category = document.getElementById('expense-category').value;
                 
-                if (!description || !amount || !date || !category) {
-                    alert('Por favor, preencha todos os campos obrigatórios.');
-                    return;
-                }
+                if (!validateForm(description, amount, date, category)) return;
                 
                 const transaction = {
                     id: state.nextId++,
@@ -933,25 +1187,23 @@
                 renderTransactions();
                 updateChart();
                 
-                // Limpar formulário
                 this.reset();
                 document.getElementById('expense-date').value = new Date().toISOString().split('T')[0];
                 
-                alert('Saída adicionada com sucesso!');
+                showNotification('Saída adicionada com sucesso!', 'success');
             });
 
-            // Botão de fechamento do dia
+            // Fechamento do dia
             document.getElementById('close-day-btn').addEventListener('click', function() {
                 const date = document.getElementById('close-date').value;
                 const change = parseFloat(document.getElementById('change-amount').value) || 0;
-                const notes = document.getElementById('close-notes').value;
+                const notes = document.getElementById('close-notes').value.trim();
                 
                 if (!date) {
-                    alert('Por favor, selecione uma data.');
+                    showNotification('Selecione uma data.', 'error');
                     return;
                 }
                 
-                // Calcular totais para a data selecionada
                 const dayTransactions = state.transactions.filter(t => t.date === date);
                 const dayIncome = dayTransactions
                     .filter(t => t.type === 'income' && t.status === 'completed')
@@ -961,7 +1213,6 @@
                     .reduce((sum, t) => sum + t.amount, 0);
                 const dayProfit = dayIncome - dayExpense - change;
                 
-                // Atualizar ou adicionar fechamento do dia
                 const existingIndex = state.dayClosures.findIndex(d => d.date === date);
                 const dayClosure = {
                     date,
@@ -981,28 +1232,27 @@
                 saveData();
                 updateChart();
                 
-                // Mostrar resultado
                 const resultDiv = document.getElementById('day-result');
                 const calculationDiv = document.getElementById('day-calculation');
                 const totalDiv = document.getElementById('day-total');
                 
                 calculationDiv.innerHTML = `
-                    <p><strong>Entradas do dia:</strong> R$ ${dayIncome.toFixed(2)}</p>
-                    <p><strong>Saídas do dia:</strong> R$ ${dayExpense.toFixed(2)}</p>
+                    <p><strong>Entradas:</strong> R$ ${dayIncome.toFixed(2)}</p>
+                    <p><strong>Saídas:</strong> R$ ${dayExpense.toFixed(2)}</p>
                     <p><strong>Troco:</strong> R$ ${change.toFixed(2)}</p>
-                    <p><strong>Cálculo:</strong> ${dayIncome.toFixed(2)} − ${dayExpense.toFixed(2)} − ${change.toFixed(2)}</p>
                 `;
                 
                 totalDiv.innerHTML = `
                     <span style="color: ${dayProfit >= 0 ? '#10b981' : '#ef4444'}">
-                        ${dayProfit >= 0 ? '✅' : '⚠️'} Saldo do dia: R$ ${dayProfit.toFixed(2)}
+                        ${dayProfit >= 0 ? '✅' : '⚠️'} Saldo: R$ ${dayProfit.toFixed(2)}
                     </span>
                 `;
                 
                 resultDiv.style.display = 'block';
+                showNotification('Fechamento calculado com sucesso!', 'success');
             });
 
-            // Filtros de transações
+            // Filtros
             document.getElementById('filter-income').addEventListener('click', function() {
                 state.currentFilter = 'income';
                 renderTransactions();
@@ -1018,12 +1268,11 @@
                 renderTransactions();
             });
 
-            // Modal de edição
+            // Modal
             document.getElementById('close-edit-modal').addEventListener('click', function() {
                 document.getElementById('edit-modal').style.display = 'none';
             });
             
-            // Fechar modal ao clicar fora
             window.addEventListener('click', function(e) {
                 const modal = document.getElementById('edit-modal');
                 if (e.target === modal) {
@@ -1031,19 +1280,17 @@
                 }
             });
             
-            // Formulário de edição
             document.getElementById('edit-form').addEventListener('submit', function(e) {
                 e.preventDefault();
                 
                 const id = parseInt(document.getElementById('edit-id').value);
                 const type = document.getElementById('edit-type').value;
-                const description = document.getElementById('edit-description').value;
+                const description = document.getElementById('edit-description').value.trim();
                 const amount = parseFloat(document.getElementById('edit-amount').value);
                 const date = document.getElementById('edit-date').value;
                 const detail = document.getElementById('edit-detail').value;
                 const status = document.getElementById('edit-status') ? document.getElementById('edit-status').value : 'completed';
                 
-                // Atualizar transação
                 const index = state.transactions.findIndex(t => t.id === id);
                 if (index >= 0) {
                     state.transactions[index] = {
@@ -1061,13 +1308,71 @@
                     updateChart();
                     
                     document.getElementById('edit-modal').style.display = 'none';
-                    alert('Transação atualizada com sucesso!');
+                    showNotification('Transação atualizada!', 'success');
                 }
             });
         }
 
+        function validateForm(description, amount, date, detail) {
+            if (!description) {
+                showNotification('Digite uma descrição.', 'error');
+                return false;
+            }
+            if (!amount || amount <= 0) {
+                showNotification('Digite um valor válido.', 'error');
+                return false;
+            }
+            if (!date) {
+                showNotification('Selecione uma data.', 'error');
+                return false;
+            }
+            if (!detail) {
+                showNotification('Selecione uma opção.', 'error');
+                return false;
+            }
+            return true;
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 600;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                background-color: ${type === 'success' ? '#10b981' : '#ef4444'};
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
         function updateDashboard() {
-            // Calcular totais
+            // Cálculo baseado nos dados corretos
             const totalIncome = state.transactions
                 .filter(t => t.type === 'income' && t.status === 'completed')
                 .reduce((sum, t) => sum + t.amount, 0);
@@ -1078,7 +1383,7 @@
                 
             const totalProfit = totalIncome - totalExpense;
             
-            // Atualizar elementos
+            // Atualizar dashboard com valores corretos
             document.getElementById('total-income').textContent = `R$ ${totalIncome.toFixed(2)}`;
             document.getElementById('total-expense').textContent = `R$ ${totalExpense.toFixed(2)}`;
             document.getElementById('total-profit').textContent = `R$ ${totalProfit.toFixed(2)}`;
@@ -1088,7 +1393,6 @@
             const tbody = document.getElementById('transactions-body');
             tbody.innerHTML = '';
             
-            // Filtrar transações
             let filteredTransactions = state.transactions;
             if (state.currentFilter === 'income') {
                 filteredTransactions = state.transactions.filter(t => t.type === 'income');
@@ -1096,19 +1400,15 @@
                 filteredTransactions = state.transactions.filter(t => t.type === 'expense');
             }
             
-            // Ordenar por data (mais recente primeiro)
             filteredTransactions.sort((a, b) => new Date(b.date) - new Date(a.date));
             
-            // Renderizar cada transação
             filteredTransactions.forEach(transaction => {
                 const row = document.createElement('tr');
                 row.className = transaction.type === 'income' ? 'income-row' : 'expense-row';
                 
-                // Formatar data
                 const date = new Date(transaction.date);
                 const formattedDate = date.toLocaleDateString('pt-BR');
                 
-                // Formatar detalhe
                 let detailText = '';
                 let detailClass = '';
                 
@@ -1122,9 +1422,6 @@
                     } else if (transaction.detail === 'cash') {
                         detailText = 'Dinheiro';
                         detailClass = 'cash';
-                    } else {
-                        detailText = transaction.detail;
-                        detailClass = 'pix';
                     }
                 } else {
                     if (transaction.detail === 'supplies') detailText = 'Suprimentos';
@@ -1133,27 +1430,26 @@
                     else detailText = 'Outros';
                 }
                 
-                // Status (apenas para entradas)
-                let statusHtml = '';
-                if (transaction.type === 'income') {
-                    const statusClass = transaction.status === 'completed' ? 'completed' : 'pending';
-                    const statusText = transaction.status === 'completed' ? 'Recebido' : 'A receber';
-                    statusHtml = `<span class="status ${statusClass}">${statusText}</span>`;
-                }
-                
                 row.innerHTML = `
                     <td>${formattedDate}</td>
-                    <td>${transaction.description} ${statusHtml}</td>
+                    <td>
+                        <div>${transaction.description}</div>
+                        ${transaction.type === 'income' ? 
+                            `<span class="status ${transaction.status === 'completed' ? 'completed' : 'pending'}">
+                                ${transaction.status === 'completed' ? 'Recebido' : 'A receber'}
+                            </span>` : 
+                            `<span class="payment-method ${detailClass}" style="margin-top: 4px;">${detailText}</span>`
+                        }
+                    </td>
                     <td>${transaction.type === 'income' ? 'Entrada' : 'Saída'}</td>
-                    <td><span class="payment-method ${detailClass}">${detailText}</span></td>
                     <td style="font-weight: 600; color: ${transaction.type === 'income' ? '#10b981' : '#ef4444'}">
                         ${transaction.type === 'income' ? '+' : '-'} R$ ${transaction.amount.toFixed(2)}
                     </td>
                     <td class="actions">
-                        <button class="edit-btn" data-id="${transaction.id}">
+                        <button class="edit-btn" data-id="${transaction.id}" title="Editar">
                             <i class="fas fa-edit" style="color: #3b82f6;"></i>
                         </button>
-                        <button class="delete-btn" data-id="${transaction.id}">
+                        <button class="delete-btn" data-id="${transaction.id}" title="Excluir">
                             <i class="fas fa-trash" style="color: #ef4444;"></i>
                         </button>
                     </td>
@@ -1162,7 +1458,6 @@
                 tbody.appendChild(row);
             });
             
-            // Adicionar eventos aos botões de ação
             document.querySelectorAll('.edit-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const id = parseInt(this.getAttribute('data-id'));
@@ -1173,7 +1468,7 @@
             document.querySelectorAll('.delete-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const id = parseInt(this.getAttribute('data-id'));
-                    if (confirm('Tem certeza que deseja excluir esta transação?')) {
+                    if (confirm('Excluir esta transação?')) {
                         deleteTransaction(id);
                     }
                 });
@@ -1184,14 +1479,12 @@
             const transaction = state.transactions.find(t => t.id === id);
             if (!transaction) return;
             
-            // Preencher formulário
             document.getElementById('edit-id').value = transaction.id;
             document.getElementById('edit-type').value = transaction.type;
             document.getElementById('edit-description').value = transaction.description;
             document.getElementById('edit-amount').value = transaction.amount;
             document.getElementById('edit-date').value = transaction.date;
             
-            // Configurar opções de detalhe
             const detailSelect = document.getElementById('edit-detail');
             detailSelect.innerHTML = '';
             
@@ -1210,7 +1503,6 @@
                     detailSelect.appendChild(opt);
                 });
                 
-                // Mostrar campo de status
                 document.getElementById('edit-status-container').style.display = 'block';
                 document.getElementById('edit-status').value = transaction.status || 'completed';
             } else {
@@ -1228,13 +1520,10 @@
                     detailSelect.appendChild(opt);
                 });
                 
-                // Ocultar campo de status
                 document.getElementById('edit-status-container').style.display = 'none';
             }
             
             detailSelect.value = transaction.detail;
-            
-            // Mostrar modal
             document.getElementById('edit-modal').style.display = 'flex';
         }
 
@@ -1244,7 +1533,7 @@
             updateDashboard();
             renderTransactions();
             updateChart();
-            alert('Transação excluída com sucesso!');
+            showNotification('Transação excluída!', 'success');
         }
 
         let profitChart;
@@ -1252,7 +1541,9 @@
         function initChart() {
             const ctx = document.getElementById('profitChart').getContext('2d');
             
-            // Preparar dados
+            // Ordenar por data
+            state.dayClosures.sort((a, b) => new Date(a.date) - new Date(b.date));
+            
             const labels = state.dayClosures.map(d => formatDate(new Date(d.date)));
             const profits = state.dayClosures.map(d => d.profit);
             
@@ -1261,25 +1552,31 @@
                 data: {
                     labels: labels,
                     datasets: [{
-                        label: 'Lucro por Dia (R$)',
+                        label: 'Lucro (R$)',
                         data: profits,
                         backgroundColor: profits.map(p => p >= 0 ? 'rgba(16, 185, 129, 0.7)' : 'rgba(239, 68, 68, 0.7)'),
                         borderColor: profits.map(p => p >= 0 ? 'rgb(16, 185, 129)' : 'rgb(239, 68, 68)'),
-                        borderWidth: 2,
-                        borderRadius: 5
+                        borderWidth: 1,
+                        borderRadius: 4
                     }]
                 },
                 options: {
                     responsive: true,
+                    maintainAspectRatio: true,
                     plugins: {
                         legend: {
-                            display: true,
-                            position: 'top',
+                            display: false
                         },
                         tooltip: {
                             callbacks: {
                                 label: function(context) {
-                                    return `Lucro: R$ ${context.raw.toFixed(2)}`;
+                                    const day = state.dayClosures[context.dataIndex];
+                                    return [
+                                        `Entradas: R$ ${day.income.toFixed(2)}`,
+                                        `Saídas: R$ ${day.expense.toFixed(2)}`,
+                                        `Troco: R$ ${day.change.toFixed(2)}`,
+                                        `Lucro: R$ ${day.profit.toFixed(2)}`
+                                    ];
                                 }
                             }
                         }
@@ -1291,14 +1588,12 @@
                                 callback: function(value) {
                                     return 'R$ ' + value;
                                 }
-                            },
-                            grid: {
-                                color: 'rgba(0, 0, 0, 0.05)'
                             }
                         },
                         x: {
-                            grid: {
-                                display: false
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 45
                             }
                         }
                     }
@@ -1307,7 +1602,9 @@
         }
         
         function updateChart() {
-            // Atualizar dados do gráfico
+            // Ordenar por data
+            state.dayClosures.sort((a, b) => new Date(a.date) - new Date(b.date));
+            
             const labels = state.dayClosures.map(d => formatDate(new Date(d.date)));
             const profits = state.dayClosures.map(d => d.profit);
             
@@ -1322,8 +1619,7 @@
         function formatDate(date) {
             return date.toLocaleDateString('pt-BR', {
                 day: '2-digit',
-                month: '2-digit',
-                year: 'numeric'
+                month: '2-digit'
             });
         }
     </script>
